@@ -1,0 +1,78 @@
+================================================================================
+MAHARASHTRA WRD — LIS SCADA & CANAL FLOW (LIVE MULTI-OFFICE D1 EDITION)
+ZERO-TERMINAL / BEGINNER-FRIENDLY DEPLOYMENT GUIDE (100% BROWSER-BASED)
+================================================================================
+Recurring Cost: Rs. 0 / month (Never pauses on inactivity)
+Sync: Real-time across all Mechanical & Civil Division offices
+
+FOLDER STRUCTURE INSIDE THIS ZIP:
+  lis-scada-d1-enterprise/
+  ├── schema.sql
+  ├── functions/
+  │   └── api/
+  │       └── [[route]].js
+  └── public/
+      └── index.html
+
+--------------------------------------------------------------------------------
+STEP 1: CREATE FREE D1 DATABASE IN CLOUDFLARE (2 MINUTES)
+--------------------------------------------------------------------------------
+1. Open Cloudflare Dashboard (https://dash.cloudflare.com).
+2. In the left menu, click "Storage & Databases" -> "D1 SQL Database".
+3. Click "Create" -> Name it:  lis-scada-db  -> Location: Asia-Pacific (APAC)
+   -> Click "Create".
+4. Open the newly created database "lis-scada-db" -> click the "Console" tab.
+5. Open "schema.sql" from this ZIP folder in Notepad, Copy ALL text (Ctrl+A, Ctrl+C),
+   Paste it into the Cloudflare D1 Console box, and click "Execute".
+   (This creates all tables + sample Sangli/Satara Mechanical & Civil data.)
+
+--------------------------------------------------------------------------------
+STEP 2: UPLOAD CODE TO GITHUB (2 MINUTES — NO CODING NEEDED)
+--------------------------------------------------------------------------------
+Because Cloudflare Pages Functions (the /api backend) require Git integration
+for browser-only deployment, upload the extracted folder to a free GitHub repo:
+
+1. Open https://github.com -> Sign in -> Click "+" (top right) -> "New repository".
+2. Name it: wrd-lis-scada-live -> Select "Private" -> Click "Create repository".
+3. On the next screen, click the link "uploading an existing file".
+4. Open the extracted "lis-scada-d1-enterprise" folder on your PC.
+   Select the 2 folders ("functions" and "public") and drag-and-drop them
+   into GitHub -> Click "Commit changes".
+
+--------------------------------------------------------------------------------
+STEP 3: CONNECT GITHUB TO CLOUDFLARE PAGES (2 MINUTES)
+--------------------------------------------------------------------------------
+1. Go back to Cloudflare Dashboard -> "Workers & Pages" -> "Create".
+2. Click the "Pages" tab -> Click "Connect to Git".
+3. Select your GitHub account and choose repository: wrd-lis-scada-live.
+4. Click "Begin setup" and enter these EXACT settings:
+   - Project name:            wrd-lis-scada-live
+   - Production branch:       main
+   - Framework preset:        None
+   - Build command:           (leave completely blank)
+   - Build output directory:  public
+5. Click "Save and Deploy". Wait ~30 seconds for deployment to finish.
+
+--------------------------------------------------------------------------------
+STEP 4: BIND THE D1 DATABASE TO YOUR LIVE SITE (1 MINUTE)
+--------------------------------------------------------------------------------
+1. In Cloudflare Pages -> open your project "wrd-lis-scada-live".
+2. Click "Settings" -> "Bindings" (or "Functions" -> "D1 database bindings").
+3. Click "Add" -> Select "D1 database":
+   - Variable name:  DB   (MUST be exact capital letters: DB)
+   - D1 database:    lis-scada-db
+4. Click "Save".
+5. Go to "Deployments" tab -> click the 3 dots (...) on the latest deployment
+   -> Click "Retry deployment" so the new DB binding becomes active.
+
+--------------------------------------------------------------------------------
+STEP 5: TEST LIVE MULTI-OFFICE SYNC!
+--------------------------------------------------------------------------------
+Open https://wrd-lis-scada-live.pages.dev on your Laptop AND your Mobile Phone:
+- Public Dashboards (Pump SCADA, Canal Flow, Trends) open immediately without login.
+- Click "Data Entry & Admin" and test the 3 default accounts:
+    1) Super Admin:               admin        / wrd@2026
+    2) Mechanical Div. Sangli:    mech_sangli  / mech@2026
+    3) Civil Div. Sangli:         civil_sangli / civil@2026
+- Toggle any pump on your phone -> click "Save Live Pump Operation to Cloud" ->
+  within seconds, the exact running pump animation updates on your laptop too!
